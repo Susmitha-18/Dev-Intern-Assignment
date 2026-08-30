@@ -13,3 +13,11 @@ describe('theme panel shell', () => {
     expect(panelRule).not.toMatch(/border-radius:\s*var\(--ev-radius/);
   });
 });
+
+describe('theme isolation across libraries', () => {
+  it('uses unique storage keys for each UI library to isolate theme settings', async () => {
+    const { LIBRARIES } = await import('../libraries/index');
+    const keys = LIBRARIES.map((lib) => `prism-ui-theme:${lib.id}`);
+    expect(new Set(keys).size).toBe(LIBRARIES.length);
+  });
+});

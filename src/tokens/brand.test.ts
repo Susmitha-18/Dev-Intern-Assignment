@@ -166,6 +166,27 @@ describe('buildSemanticTokens', () => {
       expect(core.has(role), `missing semantic role: ${role}`).toBe(true);
     }
   });
+
+  it('changing grayTint updates emitted gray scale variables when merged with global tokens', async () => {
+    const { emitLayer, mergeEmitted } = await import('./emit');
+    const { GLOBAL_TOKENS } = await import('./global');
+
+    const sandBrand = { ...VOLT, grayTint: 'sand' as const };
+    const mauveBrand = { ...VOLT, grayTint: 'mauve' as const };
+
+    const sandEmitted = mergeEmitted(
+      emitLayer(GLOBAL_TOKENS),
+      emitLayer(buildSemanticTokens(sandBrand)),
+    );
+    const mauveEmitted = mergeEmitted(
+      emitLayer(GLOBAL_TOKENS),
+      emitLayer(buildSemanticTokens(mauveBrand)),
+    );
+
+    expect(sandEmitted.light['--ev-gray-9']).not.toEqual(
+      mauveEmitted.light['--ev-gray-9'],
+    );
+  });
 });
 
 describe('isValidHex', () => {

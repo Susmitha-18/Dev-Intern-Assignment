@@ -80,6 +80,19 @@ describe('CSS ↔ token contract (per UI library)', () => {
   }
 });
 
+describe('station card styles contract', () => {
+  it('.ev-station-card--selected includes ring token and transform elevation', () => {
+    const css = readFileSync(
+      join(process.cwd(), 'src/components/molecules/molecules.css'),
+      'utf8',
+    );
+    const rule = css.match(/\.ev-station-card--selected\s*\{[^}]+\}/)?.[0] ?? '';
+    expect(rule).toContain('var(--ev-card-selected-border)');
+    expect(rule).not.toContain('boder');
+    expect(rule).toContain('transform: translateY(-2px)');
+  });
+});
+
 describe('layer back-referencing', () => {
   const semantic = layers[1];
 
