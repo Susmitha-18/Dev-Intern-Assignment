@@ -76,19 +76,28 @@ export function ThemeProvider({
   extraLayers?: TokenLayerDef[];
   children: React.ReactNode;
 }) {
-  const [persisted] = useState(() =>
-    loadPersisted(storageKey, legacyStorageKeys, defaultPreset),
+  const [brand, setBrand] = useState<BrandDefinition>(
+    () => loadPersisted(storageKey, legacyStorageKeys, defaultPreset).brand,
   );
-  const [brand, setBrand] = useState<BrandDefinition>(persisted.brand);
   const [appearance, setAppearance] = useState<Appearance>(
-    persisted.appearance,
+    () => loadPersisted(storageKey, legacyStorageKeys, defaultPreset).appearance,
   );
 
+  const [prevStorageKey, setPrevStorageKey] = useState(storageKey);
+  if (prevStorageKey !== storageKey) {
+    setPrevStorageKey(storageKey);
+    const loaded = loadPersisted(storageKey, legacyStorageKeys, defaultPreset);
+    setBrand(loaded.brand);
+    setAppearance(loaded.appearance);
+  }
+
   const semantic = useMemo(() => buildSemantic(brand), [buildSemantic, brand]);
+
   const layers = useMemo(
-    () => [semantic, globalTokens, ...extraLayers],
+    () => [globalTokens, semantic, ...extraLayers],
     [globalTokens, semantic, extraLayers],
   );
+
   const emitted = useMemo(
     () => mergeEmitted(...layers.map(emitLayer)),
     [layers],

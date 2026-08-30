@@ -81,6 +81,19 @@ export function QuickActionsScreen() {
     expect(jsx).toContain('<PowerText kw={350} tier={3} emphasis />');
   });
 
+  it('generates separate imports for fixtures from different modules (e.g. Station detail notes)', () => {
+    const data: Data = {
+      content: [
+        { type: 'StationListCard', props: { id: 'c', station: 0, variant: 'default' } },
+        { type: 'PricingTable', props: { id: 'pt', showMember: true, idleFeePerMin: 0.4, notes: true } },
+      ],
+      root: { props: {} },
+    };
+    const jsx = puckDataToJsxVolt(data, 'Station Detail');
+    expect(jsx).toContain("import { SAMPLE_PRICE_BANDS, SAMPLE_STATIONS } from '../components/data';");
+    expect(jsx).toContain("import { SAMPLE_TARIFF_NOTES } from '../components/tariffs';");
+  });
+
   it('mirrors registry semantics for count badges and sessions', () => {
     const data: Data = {
       content: [

@@ -28,6 +28,8 @@ export function CodeInput({
   const [inner, setInner] = useState('');
   const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Accessibility fix: generate a stable id so this form field has an id attribute (issue 1).
+  const generatedId = React.useId();
   const code = (value ?? inner).slice(0, length);
   const activeIndex = Math.min(code.length, length - 1);
 
@@ -54,7 +56,15 @@ export function CodeInput({
         .join(' ')}
       onClick={() => inputRef.current?.focus()}
     >
+      {/* Accessibility fix: visually-hidden label connects this field to a label element (issue 2). */}
+      <label
+        htmlFor={generatedId}
+        style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}
+      >
+        {ariaLabel ?? (mode === 'numeric' ? 'One-time code' : 'Charger code')}
+      </label>
       <input
+        id={generatedId}
         ref={inputRef}
         className="ev-code-input__field"
         value={code}

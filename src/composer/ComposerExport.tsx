@@ -104,12 +104,15 @@ export function ComposerExport({
             <div className="xd__file-actions">
               <label className="tp__action" style={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer' }}>
                 Import…
+                {/* Accessibility fix: add name so this form field has an id or name attribute (issue 1). */}
                 <input
+                  name="import-file"
                   type="file"
                   accept="application/json"
                   style={{ display: 'none' }}
                   onChange={(e) => e.target.files?.[0] && importFile(e.target.files[0])}
                 />
+
               </label>
               <button
                 className="tp__action tp__action--primary"

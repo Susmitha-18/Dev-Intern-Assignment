@@ -134,7 +134,10 @@ export function ThemePanel({
       <div className="tp__field">
         <label htmlFor="tp-hex">Accent color</label>
         <div className="tp__hex-row">
+          {/* Accessibility fix: visually-hidden label connects the color picker to a label element (issue 2). */}
+          <label htmlFor="tp-color-well" style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>Pick accent color</label>
           <input
+            id="tp-color-well"
             type="color"
             className="tp__color-well"
             value={hexValid ? normalizeHex(hexInput) : brand.accentHex}
