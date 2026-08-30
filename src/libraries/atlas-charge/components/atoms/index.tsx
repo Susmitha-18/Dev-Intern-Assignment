@@ -140,13 +140,18 @@ export function OtpInput({
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
 }) {
   const helpId = React.useId();
+  // Accessibility fix: generate a stable id so the OTP input has an id attribute (issue 1).
+  const otpId = React.useId();
   const safeLength = Math.min(8, Math.max(1, Math.trunc(length)));
   const controlled = value !== undefined;
   const [internalValue, setInternalValue] = React.useState(defaultValue);
   const currentValue = controlled ? value : internalValue;
   return (
     <div className="ac-otp" data-state={state}>
+      {/* Accessibility fix: visually-hidden label associates this field with a label element (issue 2). */}
+      <label htmlFor={otpId} style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>Verification code</label>
       <input
+        id={otpId}
         className="ac-otp__input"
         aria-label="Verification code"
         aria-describedby={helpId}

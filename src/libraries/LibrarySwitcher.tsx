@@ -7,7 +7,9 @@ export function LibrarySwitcher() {
   return (
     <label className="lib-switcher">
       <span className="lib-switcher__label">UI library</span>
+      {/* Accessibility fix: add name so this form field has an id or name attribute (issue 1). */}
       <select
+        name="library"
         className="lib-switcher__select"
         value={meta.id}
         onChange={(e) => switchLibrary(e.target.value as LibraryId)}
